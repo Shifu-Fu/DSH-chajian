@@ -130,3 +130,28 @@
 [2026-12-17 15:42:21] secret scan clean
 [2026-12-17 15:42:25] committed locally
 [2026-12-17 15:42:25] NoPush specified, done
+[2026-12-17 15:43:22] === DSH-chajian backup start (repo: C:\Users\Administrator\Documents\deepseek-harness\DSH-chajian) ===
+[2026-12-17 15:43:23] copied installed plugin: @anysearch/anysearch-dsh (0.2.0)
+[2026-12-17 15:43:23] copied installed plugin: @ebony-vinyl/dsh-our-free-model (3.1.0)
+[2026-12-17 15:43:24] copied installed plugin: @ninkch/dsh-infinite-canvas (0.21.0)
+[2026-12-17 15:43:24] copied installed plugin: @openviking/dsh-memory-plugin (1.0.5)
+[2026-12-17 15:43:24] copied installed plugin: billion-context (0.1.219)
+[2026-12-17 15:43:25] copied installed plugin: dsh-aurabot-qq (git+https://github.com/accomplish07zrh-eng/dsh-aurabot-qq.git)
+[2026-12-17 15:43:25] copied self plugin: dsh-auto-resume
+[2026-12-17 15:43:25] copied installed plugin: dsh-bizyair (0.12.2)
+[2026-12-17 15:43:25] copied installed plugin: dsh-find-plugins (0.3.1)
+[2026-12-17 15:43:26] copied installed plugin: dsh-go-workbuddy (1.9.22)
+[2026-12-17 15:43:26] copied installed plugin: dsh-living-memory (0.2.10)
+[2026-12-17 15:43:26] copied self plugin: dsh-media-gen
+[2026-12-17 15:43:27] copied installed plugin: dsh-mobile-plugin (0.5.157)
+[2026-12-17 15:43:27] copied installed plugin: dsh-music-panel (^0.6.2)
+[2026-12-17 15:43:28] copied installed plugin: dsh-ops (0.4.4)
+[2026-12-17 15:43:28] copied installed plugin: dsh-plugin-whale-pet (^0.2.9)
+[2026-12-17 15:43:28] copied installed plugin: dsh-see-now (0.4.2)
+[2026-12-17 15:43:28] copied installed plugin: dsh-think-translate (1.2.28)
+[2026-12-17 15:43:28] copied self plugin: dsh-tool-trim
+[2026-12-17 15:43:28] copied installed plugin: dsh-unlag (1.17.20)
+[2026-12-17 15:43:28] copied installed plugin: dsh-whale-widget (0.4.2)
+[2026-12-17 15:43:29] copied self plugin: qq-agent-presets
+[2026-12-17 15:43:29] copied self plugin: qq-mode-console
+[2026-12-17 15:43:58] secret scan clean
