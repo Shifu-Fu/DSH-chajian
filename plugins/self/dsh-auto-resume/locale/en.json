@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Auto-resume after a dropped connection",
+    "description": "When a turn's model request finally fails — a dropped link, a timeout, a cut stream — this sends 继续 (\"continue\") for you so half-finished work keeps going. Only recoverable failures resume; an invalid key, exhausted quota or oversized context is left failed instead of burning more attempts.",
+    "detail": "docs/DETAIL.md"
+  }
+}

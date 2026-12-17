@@ -1,0 +1,69 @@
+{
+  "name": "dsh-music-panel",
+  "version": "0.6.2",
+  "type": "module",
+  "description": "Local music library for DeepSeek Harness: scan a folder, browse tracks with cover art and tags, and play through a sidebar-panel player with loop, shuffle and volume. · DSH 本地音乐插件：扫描音乐目录、读取封面与标签、侧栏入口 + 全屏播放器。",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Aliboder/dsh-music-panel.git"
+  },
+  "homepage": "https://github.com/Aliboder/dsh-music-panel#readme",
+  "bugs": {
+    "url": "https://github.com/Aliboder/dsh-music-panel/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "cordis",
+    "music",
+    "player",
+    "audio"
+  ],
+  "scripts": {
+    "test": "node test/config.test.mjs && node test/meta.test.mjs && node test/library.test.mjs && node test/routes.test.mjs && node test/lyrics.test.mjs && node test/lyrics-write.test.mjs && node test/tags.test.mjs && node test/online.test.mjs && node test/playlists.test.mjs && node test/favorites.test.mjs && node test/stats.test.mjs && node test/playback.test.mjs && node test/style.test.mjs && node test/client.smoke.test.mjs",
+    "check": "node --check index.js && node --check client.js && node --check lib/config.js && node --check lib/settings.js && node --check lib/meta.js && node --check lib/library.js && node --check lib/http.js && node --check lib/lyrics.js && node --check lib/lyrics-write.js && node --check lib/playlists.js && node --check lib/favorites.js && node --check lib/stats.js && node --check lib/playback.js && node --check lib/routes.js",
+    "pack:check": "npm pack --dry-run"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib/**/*.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  },
+  "dependencies": {
+    "flac-tagger": "^2.1.0",
+    "music-metadata": "^12.3.4",
+    "node-id3": "^0.2.9",
+    "pinyin-pro": "^3.29.5"
+  }
+}

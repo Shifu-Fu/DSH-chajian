@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Tool trim",
+    "description": "Hides selected tools from the model-facing schema so every request sends less fixed context.",
+    "detail": "docs/DETAIL.md"
+  }
+}

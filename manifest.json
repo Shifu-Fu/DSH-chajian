@@ -1,0 +1,172 @@
+﻿{
+    "generatedAt":  "2026-12-17T15:42:08.2055895+08:00",
+    "repo":  "Shifu-Fu/DSH-chajian",
+    "profileDir":  "C:\\Users\\Administrator\\.dsh\\profiles\\desktop",
+    "profile":  {
+                    "dependencies":  {
+                                         "@anysearch/anysearch-dsh":  "0.2.0",
+                                         "@ebony-vinyl/dsh-our-free-model":  "3.1.0",
+                                         "@ninkch/dsh-infinite-canvas":  "0.21.0",
+                                         "@openviking/dsh-memory-plugin":  "1.0.5",
+                                         "billion-context":  "0.1.219",
+                                         "dsh-aurabot-qq":  "git+https://github.com/accomplish07zrh-eng/dsh-aurabot-qq.git",
+                                         "dsh-auto-resume":  "link:C:/Users/Administrator/Documents/deepseek-harness/default-workspace/dsh-auto-resume",
+                                         "dsh-bizyair":  "0.12.2",
+                                         "dsh-find-plugins":  "0.3.1",
+                                         "dsh-go-workbuddy":  "1.9.22",
+                                         "dsh-living-memory":  "0.2.10",
+                                         "dsh-media-gen":  "link:C:/Users/Administrator/.dsh/plugins/dsh-media-gen",
+                                         "dsh-mobile-plugin":  "0.5.157",
+                                         "dsh-music-panel":  "^0.6.2",
+                                         "dsh-ops":  "0.4.4",
+                                         "dsh-plugin-whale-pet":  "^0.2.9",
+                                         "dsh-see-now":  "0.4.2",
+                                         "dsh-think-translate":  "1.2.28",
+                                         "dsh-tool-trim":  "link:E:/Users/Administrator/.dsh/plugins/dsh-tool-trim",
+                                         "dsh-unlag":  "1.17.20",
+                                         "dsh-whale-widget":  "0.4.2",
+                                         "qq-agent-presets":  "link:C:/Users/Administrator/.dsh/plugins/qq-agent-presets",
+                                         "qq-mode-console":  "link:C:/Users/Administrator/.dsh/plugins/qq-mode-console"
+                                     },
+                    "bundles":  [
+                                    "@deepseek-ai/dsh-base",
+                                    "@deepseek-ai/dsh-web-app",
+                                    "dshmarket",
+                                    "@agents-anywhere/dsh-bridge-next",
+                                    "@agents-anywhere/dsh-agent-bridge",
+                                    "@anysearch/anysearch-dsh",
+                                    "dsh-auto-resume",
+                                    "billion-context",
+                                    "dsh-find-plugins",
+                                    "dsh-living-memory",
+                                    "dsh-media-gen",
+                                    "qq-agent-presets",
+                                    "dsh-see-now",
+                                    "qq-mode-console",
+                                    "dsh-think-translate",
+                                    "dsh-unlag",
+                                    "dsh-go-workbuddy",
+                                    "dsh-aurabot-qq",
+                                    "@ebony-vinyl/dsh-our-free-model"
+                                ]
+                },
+    "selfPlugins":  [
+                        {
+                            "name":  "dsh-auto-resume",
+                            "link":  "link:C:/Users/Administrator/Documents/deepseek-harness/default-workspace/dsh-auto-resume",
+                            "source":  "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\dsh-auto-resume"
+                        },
+                        {
+                            "name":  "dsh-media-gen",
+                            "link":  "link:C:/Users/Administrator/.dsh/plugins/dsh-media-gen",
+                            "source":  "C:\\Users\\Administrator\\.dsh\\plugins\\dsh-media-gen"
+                        },
+                        {
+                            "name":  "dsh-tool-trim",
+                            "link":  "link:E:/Users/Administrator/.dsh/plugins/dsh-tool-trim",
+                            "source":  "E:\\Users\\Administrator\\.dsh\\plugins\\dsh-tool-trim"
+                        },
+                        {
+                            "name":  "qq-agent-presets",
+                            "link":  "link:C:/Users/Administrator/.dsh/plugins/qq-agent-presets",
+                            "source":  "C:\\Users\\Administrator\\qq-bridge\\plugins\\qq-agent-presets"
+                        },
+                        {
+                            "name":  "qq-mode-console",
+                            "link":  "link:C:/Users/Administrator/.dsh/plugins/qq-mode-console",
+                            "source":  "C:\\Users\\Administrator\\qq-bridge\\plugins\\qq-mode-console"
+                        }
+                    ],
+    "installedPlugins":  [
+                             {
+                                 "name":  "@anysearch/anysearch-dsh",
+                                 "spec":  "0.2.0",
+                                 "version":  "0.2.0"
+                             },
+                             {
+                                 "name":  "@ebony-vinyl/dsh-our-free-model",
+                                 "spec":  "3.1.0",
+                                 "version":  "3.1.0"
+                             },
+                             {
+                                 "name":  "@ninkch/dsh-infinite-canvas",
+                                 "spec":  "0.21.0",
+                                 "version":  "0.21.0"
+                             },
+                             {
+                                 "name":  "@openviking/dsh-memory-plugin",
+                                 "spec":  "1.0.5",
+                                 "version":  "1.0.5"
+                             },
+                             {
+                                 "name":  "billion-context",
+                                 "spec":  "0.1.219",
+                                 "version":  "0.1.219"
+                             },
+                             {
+                                 "name":  "dsh-aurabot-qq",
+                                 "spec":  "git+https://github.com/accomplish07zrh-eng/dsh-aurabot-qq.git",
+                                 "version":  "1.3.2"
+                             },
+                             {
+                                 "name":  "dsh-bizyair",
+                                 "spec":  "0.12.2",
+                                 "version":  "0.12.2"
+                             },
+                             {
+                                 "name":  "dsh-find-plugins",
+                                 "spec":  "0.3.1",
+                                 "version":  "0.3.1"
+                             },
+                             {
+                                 "name":  "dsh-go-workbuddy",
+                                 "spec":  "1.9.22",
+                                 "version":  "1.9.22"
+                             },
+                             {
+                                 "name":  "dsh-living-memory",
+                                 "spec":  "0.2.10",
+                                 "version":  "0.2.10"
+                             },
+                             {
+                                 "name":  "dsh-mobile-plugin",
+                                 "spec":  "0.5.157",
+                                 "version":  "0.5.157"
+                             },
+                             {
+                                 "name":  "dsh-music-panel",
+                                 "spec":  "^0.6.2",
+                                 "version":  "0.6.2"
+                             },
+                             {
+                                 "name":  "dsh-ops",
+                                 "spec":  "0.4.4",
+                                 "version":  "0.4.4"
+                             },
+                             {
+                                 "name":  "dsh-plugin-whale-pet",
+                                 "spec":  "^0.2.9",
+                                 "version":  "0.2.9"
+                             },
+                             {
+                                 "name":  "dsh-see-now",
+                                 "spec":  "0.4.2",
+                                 "version":  "0.4.2"
+                             },
+                             {
+                                 "name":  "dsh-think-translate",
+                                 "spec":  "1.2.28",
+                                 "version":  "1.2.28"
+                             },
+                             {
+                                 "name":  "dsh-unlag",
+                                 "spec":  "1.17.20",
+                                 "version":  "1.17.20"
+                             },
+                             {
+                                 "name":  "dsh-whale-widget",
+                                 "spec":  "0.4.2",
+                                 "version":  "0.4.2"
+                             }
+                         ]
+}

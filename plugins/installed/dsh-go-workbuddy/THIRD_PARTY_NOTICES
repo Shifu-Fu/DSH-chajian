@@ -1,0 +1,12 @@
+THIRD-PARTY NOTICES
+
+This package bundles code from the following upstream project (MIT License):
+
+  dsh-connect-workbuddy 5.36.1
+  https://github.com/dingminhua/dsh-connect-workbuddy
+  Copyright (c) 2026 LaoDing
+
+Files derived from upstream:
+  lib/core.js, lib/client.js, lib/host-heartbeat-BxjdI1KZ.js
+
+The full upstream license text is reproduced in LICENSE-UPSTREAM.

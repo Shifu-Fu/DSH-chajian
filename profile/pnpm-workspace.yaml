@@ -1,0 +1,12 @@
+packages:
+  - .
+
+nodeLinker: hoisted
+autoInstallPeers: false
+
+# 插件市场的 pnpm 版本把"有被忽略的构建脚本"当成失败（ERR_PNPM_IGNORED_BUILDS），
+# 于是每次 add 都在装完之后 exit 1、被上层回滚。这里显式声明忽略，让它不再报错。
+ignoredBuiltDependencies:
+  - onnxruntime-node
+allowBuilds:
+  onnxruntime-node@1.31.1: true

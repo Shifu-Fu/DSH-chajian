@@ -1,0 +1,68 @@
+{
+  "name": "dsh-unlag",
+  "version": "1.17.20",
+  "type": "module",
+  "description": "DSH 桌面端自己的刷新按钮：改插件不用重启、开久了卡了也点一下，正在进行的会话不受影响。",
+  "license": "MIT",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "scripts/live-smoke.mjs",
+    "README.md",
+    "EVIDENCE.md",
+    "icon.svg"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis",
+    "hot-reload",
+    "hmr"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/regrevia/dsh-unlag.git"
+  },
+  "homepage": "https://github.com/regrevia/dsh-unlag#readme",
+  "bugs": {
+    "url": "https://github.com/regrevia/dsh-unlag/issues"
+  },
+  "engines": {
+    "dsh": ">=0.2.0-rc.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node scripts/test.mjs",
+    "audit": "eslint --no-config-lookup --rule '{\"no-undef\":\"error\",\"no-unused-vars\":[\"error\",{\"args\":\"none\",\"caughtErrors\":\"none\"}]}' --global window --global performance --global document --global navigator --global location --global sessionStorage --global localStorage --global fetch --global Headers --global Response --global Request --global URL --global URLSearchParams --global AbortController --global CustomEvent --global Event --global setTimeout --global clearTimeout --global setInterval --global clearInterval --global requestAnimationFrame --global queueMicrotask --global structuredClone --global Buffer --global process --global console index.js client.js",
+    "smoke": "node scripts/live-smoke.mjs",
+    "contract": "node scripts/loader-contract.mjs"
+  },
+  "devDependencies": {
+    "eslint": "10.16.0"
+  },
+  "author": {
+    "name": "regrevia",
+    "url": "https://github.com/regrevia"
+  }
+}

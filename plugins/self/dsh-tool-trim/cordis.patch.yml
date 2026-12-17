@@ -1,0 +1,12 @@
+- insert:
+    - id: tool-trim
+      name: 'dsh-tool-trim'
+      config:
+        # Tools removed from the model-facing schema for every Agent in this
+        # profile. Names that are not currently registered global tools are
+        # retried and then skipped; a bad name never fails a session.
+        deny:
+          - acp_status
+          - acp_cache
+          - acp_read_original_image
+          - unlag_refresh

@@ -1,0 +1,11 @@
+# 一个包带齐：上游 WorkBuddy 服务端（已并入 lib/core.js）、网页设置卡（lib/client.js）
+# 与 dsh-go 原生面板，全部在这一个 entry 里。
+#
+# 早先上游与原生面板分成两条 entry 时，provider 的 entry 位于插件包
+# 的二级 insert 下，@deepseek-ai/dsh-config-editor 的 entries() 只收 parent 是一级
+# include 的 entry，settings.describe() 看不到它，网页版「设置」里那一栏就生成不出来。
+# 合并成一条 entry 后，provider 与原生面板共用同一个 settings ns，网页版与手机端改的
+# 是同一份配置，天然同步。
+- insert:
+    - id: dsh-go-workbuddy
+      name: dsh-go-workbuddy

@@ -1,0 +1,14 @@
+{
+  "meta": {
+    "title": "BizyAir model plaza",
+    "description": "AIGC creation inside DeepSeek Harness: generate images, video, audio and 3D with open and closed-source models — parameter schemas, cost estimates, approval gates and a task panel."
+  },
+  "tools": {
+    "models": "Search models",
+    "model": "Model specification",
+    "generate": "Generate media",
+    "task": "Collect task result",
+    "upload": "Upload input file",
+    "price": "Estimate cost"
+  }
+}

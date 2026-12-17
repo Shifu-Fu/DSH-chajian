@@ -1,0 +1,62 @@
+{
+  "name": "dsh-profile-desktop",
+  "private": true,
+  "dependencies": {
+    "@anysearch/anysearch-dsh": "0.2.0",
+    "@ebony-vinyl/dsh-our-free-model": "3.1.0",
+    "@ninkch/dsh-infinite-canvas": "0.21.0",
+    "@openviking/dsh-memory-plugin": "1.0.5",
+    "billion-context": "0.1.219",
+    "dsh-aurabot-qq": "git+https://github.com/accomplish07zrh-eng/dsh-aurabot-qq.git",
+    "dsh-auto-resume": "link:C:/Users/Administrator/Documents/deepseek-harness/default-workspace/dsh-auto-resume",
+    "dsh-bizyair": "0.12.2",
+    "dsh-find-plugins": "0.3.1",
+    "dsh-go-workbuddy": "1.9.22",
+    "dsh-living-memory": "0.2.10",
+    "dsh-media-gen": "link:C:/Users/Administrator/.dsh/plugins/dsh-media-gen",
+    "dsh-mobile-plugin": "0.5.157",
+    "dsh-music-panel": "^0.6.2",
+    "dsh-ops": "0.4.4",
+    "dsh-plugin-whale-pet": "^0.2.9",
+    "dsh-see-now": "0.4.2",
+    "dsh-think-translate": "1.2.28",
+    "dsh-tool-trim": "link:E:/Users/Administrator/.dsh/plugins/dsh-tool-trim",
+    "dsh-unlag": "1.17.20",
+    "dsh-whale-widget": "0.4.2",
+    "qq-agent-presets": "link:C:/Users/Administrator/.dsh/plugins/qq-agent-presets",
+    "qq-mode-console": "link:C:/Users/Administrator/.dsh/plugins/qq-mode-console"
+  },
+  "dsh": {
+    "profile": {
+      "bundles": [
+        "@deepseek-ai/dsh-base",
+        "@deepseek-ai/dsh-web-app",
+        "dshmarket",
+        "@agents-anywhere/dsh-bridge-next",
+        "@agents-anywhere/dsh-agent-bridge",
+        "@anysearch/anysearch-dsh",
+        "dsh-auto-resume",
+        "billion-context",
+        "dsh-find-plugins",
+        "dsh-living-memory",
+        "dsh-media-gen",
+        "qq-agent-presets",
+        "dsh-see-now",
+        "qq-mode-console",
+        "dsh-think-translate",
+        "dsh-unlag",
+        "dsh-go-workbuddy",
+        "dsh-aurabot-qq",
+        "@ebony-vinyl/dsh-our-free-model"
+      ]
+    },
+    "desktopNextPlugins": 1,
+    "desktopNextScheduleBundle": 2,
+    "desktopNextOnboarding": {
+      "version": 1,
+      "outcome": "completed"
+    },
+    "desktopNextAgentBridgeDefault": 1,
+    "desktopNextTokensAnywhereDefault": 1
+  }
+}

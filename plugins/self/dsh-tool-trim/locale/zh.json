@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "工具裁剪",
+    "description": "把选中的工具从模型可见的 schema 里隐藏，让每次请求少发一份固定上下文。",
+    "detail": "docs/DETAIL.md"
+  }
+}

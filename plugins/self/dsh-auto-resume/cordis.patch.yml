@@ -1,0 +1,36 @@
+- insert:
+    - id: auto-resume
+      name: 'dsh-auto-resume'
+      config:
+        # Master switch. Turn to false to stop all automatic continuation.
+        enabled: true
+        # The text sent as a normal user prompt when a turn is resumed.
+        prompt: '继续'
+        # Failure codes that mean "the connection died", where another attempt
+        # can succeed. Anything else (AUTH, QUOTA, CONTEXT_WINDOW_EXCEEDED,
+        # CONTENT_REFUSED, ...) is left failed on purpose.
+        resumableCodes:
+          - TRANSPORT
+          - TIMEOUT
+          - SERVER
+          - RATE_LIMIT
+          - EMPTY_RESPONSE
+          - STREAM_CLOSED
+          - STREAM_CUT
+          - MALFORMED_RESPONSE
+          - UNKNOWN
+        # At most this many resumes inside windowMs before the plugin waits for
+        # the window to free a slot instead of continuing immediately.
+        maxAttemptsPerWindow: 20
+        windowMs: 1800000
+        # Lifetime cap per session, a last-resort stop for a permanently dead link.
+        maxTotalAttempts: 100
+        # First resume waits baseDelayMs; each later one doubles up to maxDelayMs.
+        baseDelayMs: 2000
+        maxDelayMs: 60000
+        # Consecutive resume cycles that failed again open a breaker for
+        # breakerCooldownMs, so a long outage cannot spin.
+        breakerFailures: 12
+        breakerCooldownMs: 300000
+        # Subagent sessions are owned by their parent turn; off by default.
+        includeSubagents: false

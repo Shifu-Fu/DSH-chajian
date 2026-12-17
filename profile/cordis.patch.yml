@@ -1,0 +1,683 @@
+# Your patch layer for this dsh profile, applied after every bundle layer:
+# a top-level YAML array of loader patch entries (id-targeted config
+# overrides, disables, and insert lists; `!!js` expressions allowed).
+- { id: computer-use-cua-driver-native, disabled: false }
+- id: ui-settings-account
+  name: "@deepseek-ai/dsh-client-ui-settings-account"
+  config:
+    version: 1
+    step: done
+    purpose: office
+    process: compact
+    completion: completed
+    usage: compact
+    developerTools: false
+- id: ui-chat
+  name: "@deepseek-ai/dsh-client-ui-chat"
+  config:
+    transcriptView: compact
+    performanceUsage: compact
+- id: ui-settings
+  name: "@deepseek-ai/dsh-client-ui-settings"
+  config:
+    enabled: false
+- id: agent-default-model
+  name: "@deepseek-ai/dsh-agent-default-model"
+  config:
+    provider: trae
+    model: deepseek-v4.1-flash-1214
+
+# === 从旧 DSH profile 迁移过来的条目（2026-12-12）===
+- id: ui-conversation
+  name: "@deepseek-ai/dsh-client-ui-conversation"
+  config:
+    busyEnter: steer
+- id: session-log-deepseek
+  name: "@deepseek-ai/dsh-session-log-deepseek"
+  config:
+    enabled: false
+- id: preset-media-studio
+  disabled: true
+
+# workbuddy media-gen: 视频+生图插件。Token 全部由本机桥承担（WorkBuddy 登录态），插件侧不持有任何第三方 key。
+- id: media-gen
+  name: dsh-media-gen
+  config:
+    enabled: true
+    providerId: workbuddy-image
+    modelId: hunyuan-image-alpha
+    defaultSize: 1024x1024
+    providers:
+      - id: workbuddy-image
+        name: WorkBuddy 生图
+        baseUrl: http://127.0.0.1:7820/v1
+        apiFormat: openai-images
+        apiKeyEnv: WORKBUDDY_KEY
+        models:
+          - id: hunyuan-image-alpha
+            name: 混元生图
+    videoConfigVersion: 2
+    videoEnabled: true
+    videoProviderId: workbuddy
+    pollIntervalMs: 8000
+    waitTimeoutMs: 600000
+    saveToWorkspace: true
+    videoFolder: generate/video
+    videoProviders:
+      - id: workbuddy
+        name: WorkBuddy 视频
+        kind: openai-compatible
+        baseUrl: http://127.0.0.1:7811/v1
+        apiKeyEnv: WORKBUDDY_VIDEO_KEY
+        model: minimax-video-h3
+        models:
+          - id: minimax-video-h3
+            name: MiniMax H3 (文生视频)
+            overrides: {}
+            capabilities: {}
+        protocolDefaults:
+          protocol: openai-compatible
+          parameterFormat: standard
+        generationDefaults:
+          duration: 15
+          aspectRatio: 16:9
+        capabilityDefaults:
+          i2v: false
+- id: dsh-go-workbuddy
+  name: dsh-go-workbuddy
+  config:
+    accounts:
+      cn: ***REDACTED***
+    regions:
+      cn:
+        enabled: true
+        showCreditsInMainUi: true
+        showNewModelsInMainUi: false
+        creditPosition: composer
+        lastCatalog:
+          - creditMultiplier: 0.15
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - medium
+                - high
+                - xhigh
+                - max
+              defaultEffort: medium
+              canDisableThinking: true
+            descriptionZh: 优先响应速度，适合简单任务与快速问答
+            descriptionEn: Prioritizes speed for simple tasks and quick answers
+            supportsToolCall: true
+            id: fast-model
+            name: 快速
+            contextWindow: 300000
+            maxTokens: 48000
+          - creditMultiplier: 0.5
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - medium
+                - high
+                - xhigh
+                - max
+              defaultEffort: medium
+              canDisableThinking: true
+            descriptionZh: 兼顾速度与质量，适合大多数日常工作
+            descriptionEn: Balances speed and quality for most everyday tasks
+            supportsToolCall: true
+            id: balanced-model
+            name: 均衡
+            contextWindow: 300000
+            maxTokens: 48000
+          - creditMultiplier: 1
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - medium
+                - high
+                - xhigh
+                - max
+              defaultEffort: medium
+              canDisableThinking: true
+            descriptionZh: 优先深度与准确性，适合复杂分析和高要求任务
+            descriptionEn: Prioritizes depth and accuracy for complex analysis and
+              high-stakes tasks
+            supportsToolCall: true
+            id: deep-model
+            name: 极致
+            contextWindow: 300000
+            maxTokens: 48000
+          - creditMultiplier: 0.29
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - high
+              defaultEffort: high
+              canDisableThinking: false
+            descriptionZh: 最新旗舰模型，Agent与多模专长
+            descriptionEn: "Latest Flagship Model: Agentic and Multimodal Expertise"
+            supportsToolCall: true
+            id: hy4std
+            name: Hy4
+            contextWindow: 960000
+            maxTokens: 64000
+          - creditMultiplier: 0
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - high
+              defaultEffort: high
+              canDisableThinking: false
+            descriptionZh: 更轻量、更高效的日常主力模型。适合日常办公等高频、规模化场景
+            descriptionEn: A leaner, more efficient everyday workhorse, ideal for
+              high-volume, large-scale tasks such as daily office work.
+            supportsToolCall: true
+            promos:
+              - id: hy4-flash-free-trial-202611
+                source: promotion
+                modelIds:
+                  - hy4flash-free
+                badge:
+                  label: 限时免费
+                  color: "#009273"
+                  display: activeOnly
+                hover:
+                  textZh: 11月16日–11月30日，每日赠送免费额度。
+                schedule:
+                  timezone: Asia/Shanghai
+                  validFrom: 1794758400000
+                  validUntil: 1796054400000
+                discount:
+                  multiplier: 0
+                  displayMode: replace
+                priority: 200
+              - id: hy4-flash-free-trial-202612
+                source: promotion
+                modelIds:
+                  - hy4flash-free
+                badge:
+                  label: 限时免费
+                  color: "#FF0000"
+                  display: activeOnly
+                hover:
+                  textZh: 12月1日–12月31日，每日赠送免费额度，订阅用户享更高配额。
+                schedule:
+                  timezone: Asia/Shanghai
+                  validFrom: 1796054400000
+                  validUntil: 1798732800000
+                discount:
+                  multiplier: 0
+                  displayMode: replace
+                priority: 200
+            id: hy4flash-free
+            name: Hy4 flash
+            contextWindow: 960000
+            maxTokens: 64000
+          - creditMultiplier: 0.03
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - high
+              defaultEffort: high
+              canDisableThinking: false
+            descriptionZh: 更轻量、更高效的日常主力模型。适合日常办公等高频、规模化场景
+            descriptionEn: A leaner, more efficient everyday workhorse, ideal for
+              high-volume, large-scale tasks such as daily office work.
+            supportsToolCall: true
+            id: hy4flash
+            name: Hy4 flash
+            contextWindow: 960000
+            maxTokens: 64000
+          - creditMultiplier: 0.35
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - medium
+                - high
+                - xhigh
+                - max
+              defaultEffort: high
+              canDisableThinking: false
+            descriptionZh: MiniMax 全新旗舰模型，办公场景王者，支持长程编码，Coding to Everything
+            descriptionEn: MiniMax's new flagship model, built for office tasks and
+              long-horizon coding. From Coding to Everything.
+            supportsToolCall: true
+            id: minimax-m4
+            name: MiniMax-M4
+            contextWindow: 1000000
+            maxTokens: 128000
+          - creditMultiplier: 0.11
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - high
+                - max
+              defaultEffort: high
+              canDisableThinking: true
+            descriptionZh: 已更新至 V4.1-Flash-1017最新版，支持1M上下文窗口，原生多模态
+            descriptionEn: DeepSeek flagship model, supporting 1M context window, native
+              multimodal model
+            supportsToolCall: true
+            promos:
+              - id: ds-discount-daytime-badge-202608
+                source: promotion
+                modelIds:
+                  - deepseek-v4-flash-ioa
+                  - deepseek-v4.1-flash
+                  - deepseek-v4-pro-ioa
+                  - deepseek-v4-flash
+                  - deepseek-v4-pro
+                badge:
+                  label: 夜间折扣
+                  color: "#009273"
+                hover:
+                  textZh: 周一至周五 09:00–12:00、14:00–18:00 属高峰原价，非高峰期积分5折
+                schedule:
+                  timezone: Asia/Shanghai
+                  daily:
+                    - start: 0:00
+                      end: 23:59
+                priority: 50
+            id: deepseek-v4.1-flash
+            name: DeepSeek-V4.1-Flash
+            contextWindow: 1000000
+            maxTokens: 128000
+          - creditMultiplier: 0.69
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - high
+                - max
+              defaultEffort: high
+              canDisableThinking: true
+            descriptionZh: 原生多模态模型，擅长视觉理解与专业任务
+            descriptionEn: Native multimodal model, excelling at visual understanding and
+              professional tasks.
+            supportsToolCall: true
+            promos:
+              - id: tier-standard-2026q3
+                source: tier
+                modelIds:
+                  - glm-5.4
+                  - glm-5.3
+                  - glm-5.3-flash
+                  - kimi-k2.8-preview
+                  - kimi-k3.1-pro
+                badge:
+                  label: 订阅优先
+                hover:
+                  textZh: 资源紧张，订阅会员享受优先调度。
+                  textEn: Resources are constrained, subscribers receive priority scheduling.
+                priority: 20
+            id: glm-5.4
+            name: GLM-5.4
+            contextWindow: 1000000
+            maxTokens: 32768
+          - creditMultiplier: 0.69
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - high
+                - max
+              defaultEffort: high
+              canDisableThinking: false
+            descriptionZh: 旗舰模型，擅长复杂软件工程与长程 Agent 任务
+            descriptionEn: Flagship model, excelling at complex software engineering and
+              long-horizon agent tasks
+            supportsToolCall: true
+            promos:
+              - id: tier-standard-2026q3
+                source: tier
+                modelIds:
+                  - glm-5.4
+                  - glm-5.3
+                  - glm-5.3-flash
+                  - kimi-k2.8-preview
+                  - kimi-k3.1-pro
+                badge:
+                  label: 订阅优先
+                hover:
+                  textZh: 资源紧张，订阅会员享受优先调度。
+                  textEn: Resources are constrained, subscribers receive priority scheduling.
+                priority: 20
+            id: glm-5.3
+            name: GLM-5.3
+            contextWindow: 1000000
+            maxTokens: 64000
+          - creditMultiplier: 0.08
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - high
+                - max
+              defaultEffort: high
+              canDisableThinking: false
+            descriptionZh: 原生多模态模型，擅长视觉理解与专业任务
+            descriptionEn: Native multimodal model, excelling at visual understanding and
+              professional tasks
+            supportsToolCall: true
+            promos:
+              - id: tier-standard-2026q3
+                source: tier
+                modelIds:
+                  - glm-5.4
+                  - glm-5.3
+                  - glm-5.3-flash
+                  - kimi-k2.8-preview
+                  - kimi-k3.1-pro
+                badge:
+                  label: 订阅优先
+                hover:
+                  textZh: 资源紧张，订阅会员享受优先调度。
+                  textEn: Resources are constrained, subscribers receive priority scheduling.
+                priority: 20
+            id: glm-5.3-flash
+            name: GLM-5.3-Flash
+            contextWindow: 1000000
+            maxTokens: 131072
+          - creditMultiplier: 0.79
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - high
+                - xhigh
+              defaultEffort: high
+              canDisableThinking: true
+            descriptionZh: 1M 上下文，擅长长程任务
+            descriptionEn: 1M context, built for long-horizon tasks.
+            supportsToolCall: true
+            promos:
+              - id: glm-52-night-discount-202607
+                source: promotion
+                modelIds:
+                  - glm-5.2
+                badge:
+                  label: 夜间折扣
+                  color: "#009273"
+                hover:
+                  textZh: 每晚 23:00—次日 8:00 积分限时立减，错峰用更省
+                schedule:
+                  timezone: Asia/Shanghai
+                  daily:
+                    - start: 23:00
+                      end: 7:50
+                discount:
+                  multiplier: 0.5
+                  displayMode: strikethrough
+                priority: 100
+              - id: glm-52-night-discount-daytime-badge-202607
+                source: promotion
+                modelIds:
+                  - glm-5.2
+                badge:
+                  label: 夜间折扣
+                  color: "#009273"
+                hover:
+                  textZh: 每晚 23:00—次日 8:00 积分限时立减，错峰用更省
+                schedule:
+                  timezone: Asia/Shanghai
+                  daily:
+                    - start: 7:50
+                      end: 23:00
+                priority: 50
+            id: glm-5.2
+            name: GLM-5.2
+            contextWindow: 1000000
+            maxTokens: 64000
+          - creditMultiplier: 0.08
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - medium
+                - high
+                - xhigh
+                - max
+              defaultEffort: max
+              canDisableThinking: false
+            descriptionZh: 推理速度极快，编码能力强劲，并支持原生多模态输入的匿名大模型
+            descriptionEn: Blazing-fast, anonymous model with strong coding skills and
+              native multimodal input.
+            supportsToolCall: true
+            promos:
+              - id: space-bunny-discount-202610
+                source: promotion
+                modelIds:
+                  - space-bunny
+                badge:
+                  label: 限时折扣
+                  shortLabel: 折扣
+                  color: "#009273"
+                hover:
+                  textZh: 10月2日-10月7日，享限时折扣。
+                schedule:
+                  timezone: Asia/Shanghai
+                  validFrom: 1790870400000
+                  validUntil: 1791388800000
+                priority: 100
+            id: space-bunny
+            name: Space-Bunny
+            contextWindow: 1000000
+            maxTokens: 128000
+          - creditMultiplier: 0.08
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - medium
+                - high
+                - xhigh
+                - max
+              defaultEffort: max
+              canDisableThinking: false
+            descriptionZh: 原生多模态，擅长office、agentic、编程任务，推理速度优异
+            descriptionEn: Natively multimodal, strong at Office, agentic, and coding tasks,
+              with excellent inference speed.
+            supportsToolCall: true
+            id: minimax-m3.1-flash
+            name: MiniMax-M3.1-Flash
+            contextWindow: 1000000
+            maxTokens: 128000
+          - creditMultiplier: 0.97
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - high
+                - max
+              defaultEffort: high
+              canDisableThinking: false
+            descriptionZh: Kimi 全新旗舰模型，3万亿级参数。办公、代码、3D 创作与长程 Agent 能力全面升级。
+            descriptionEn: Kimi's new flagship model. Office work, coding, 3D creation, and
+              long-horizon agent capabilities, all fully upgraded.
+            supportsToolCall: true
+            promos:
+              - id: tier-standard-2026q3
+                source: tier
+                modelIds:
+                  - glm-5.4
+                  - glm-5.3
+                  - glm-5.3-flash
+                  - kimi-k2.8-preview
+                  - kimi-k3.1-pro
+                badge:
+                  label: 订阅优先
+                hover:
+                  textZh: 资源紧张，订阅会员享受优先调度。
+                  textEn: Resources are constrained, subscribers receive priority scheduling.
+                priority: 20
+            id: kimi-k3.1-pro
+            name: Kimi-K3.1-Pro
+            contextWindow: 1000000
+            maxTokens: 32000
+          - creditMultiplier: 1.62
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - high
+                - max
+              defaultEffort: high
+              canDisableThinking: true
+            descriptionZh: 擅长处理复杂的长程自主任务，前端开发能力突出，同时在知识工作与科研推理上表现出色。
+            descriptionEn: Excels at complex, long-horizon autonomous tasks, with standout
+              front-end skills and strong knowledge work and scientific
+              reasoning
+            supportsToolCall: true
+            id: kimi-k3-1
+            name: Kimi-K3
+            contextWindow: 1000000
+            maxTokens: 32000
+          - creditMultiplier: 0.77
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - high
+                - max
+              defaultEffort: high
+              canDisableThinking: true
+            descriptionZh: 擅长处理复杂的长程自主任务，前端开发能力突出，同时在知识工作与科研推理上表现出色。
+            descriptionEn: Excels at complex, long-horizon autonomous tasks, with standout
+              front-end skills and strong knowledge work and scientific
+              reasoning
+            supportsToolCall: true
+            promos:
+              - id: tier-standard-2026q3
+                source: tier
+                modelIds:
+                  - glm-5.4
+                  - glm-5.3
+                  - glm-5.3-flash
+                  - kimi-k2.8-preview
+                  - kimi-k3.1-pro
+                badge:
+                  label: 订阅优先
+                hover:
+                  textZh: 资源紧张，订阅会员享受优先调度。
+                  textEn: Resources are constrained, subscribers receive priority scheduling.
+                priority: 20
+            id: kimi-k2.8-preview
+            name: Kimi-K2.8-Preview
+            contextWindow: 1000000
+            maxTokens: 64000
+          - creditMultiplier: 0.51
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - high
+                - xhigh
+              defaultEffort: high
+              canDisableThinking: true
+            descriptionZh: DeepSeek 旗舰模型，支持 1M 上下文窗口
+            descriptionEn: DeepSeek flagship model, supporting 1M context window
+            supportsToolCall: true
+            promos:
+              - id: ds-discount-daytime-badge-202608
+                source: promotion
+                modelIds:
+                  - deepseek-v4-flash-ioa
+                  - deepseek-v4.1-flash
+                  - deepseek-v4-pro-ioa
+                  - deepseek-v4-flash
+                  - deepseek-v4-pro
+                badge:
+                  label: 夜间折扣
+                  color: "#009273"
+                hover:
+                  textZh: 周一至周五 09:00–12:00、14:00–18:00 属高峰原价，非高峰期积分5折
+                schedule:
+                  timezone: Asia/Shanghai
+                  daily:
+                    - start: 0:00
+                      end: 23:59
+                priority: 50
+            id: deepseek-v4-pro
+            name: DeepSeek-V4-Pro
+            contextWindow: 1000000
+            maxTokens: 128000
+          - creditMultiplier: 0.33
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - medium
+                - high
+                - xhigh
+                - max
+              defaultEffort: high
+              canDisableThinking: false
+            descriptionZh: 阶跃星辰新一代旗舰模型，高效完成复杂任务，擅长软件工程、专业办公与创意设计。
+            descriptionEn: StepFun’s next-generation flagship model handles complex tasks
+              efficiently and excels in software engineering, office workflows,
+              and creative design.
+            supportsToolCall: true
+            id: step-5
+            name: Step-5
+            contextWindow: 1000000
+            maxTokens: 64000
+          - creditMultiplier: 0.13
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - medium
+                - high
+                - xhigh
+                - max
+              defaultEffort: high
+              canDisableThinking: true
+            descriptionZh: 旗舰推理模型，面向专业、长程、复杂工作流，并兼顾科学研究、网络安全等高阶能力
+            descriptionEn: Flagship reasoning model for professional, long-horizon, and
+              complex workflows, with advanced research and cybersecurity
+              capabilities.
+            supportsToolCall: true
+            id: mimo-v2.6-pro
+            name: Xiaomi MiMo-V2.6-Pro
+            contextWindow: 1000000
+            maxTokens: 128000
+        enabledModelIds: []
+        imageModelIds: []
+        preferredImageModel: ""
+        cnBase: ""
+        imageToolEnabled: false
+        videoToolEnabled: false
+        preferredVideoModels: {}
+        offModelIds: []
+        imageSelectionExplicit: false
+        contextBudgets: {}
+        defaultThinkingEfforts: {}
+        pool:
+          enabled: true
+          targetModelId: hy4flash-free
+          memberAccountIds:
+            - ***REDACTED***
+            - ***REDACTED***
+            - ***REDACTED***
+          orderAccountIds: []
+          probeInputTokens: 0
+          autoCheckin: true
+          growthRedeem: true
+          growthActivity: true
+- id: permission
+  name: "@deepseek-ai/dsh-permission-presets"
+  config:
+    presets:
+      read-only:
+        sandbox: read-only
+        approval: ask
+      workspace-write:
+        sandbox: workspace-write
+        approval: ask
+      danger-full-access:
+        sandbox: danger-full-access
+        approval: never
+    defaultPreset: danger-full-access

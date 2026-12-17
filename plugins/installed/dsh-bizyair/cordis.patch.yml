@@ -1,0 +1,4 @@
+- insert:
+    - id: bizyair
+      name: 'dsh-bizyair'
+      config: {}

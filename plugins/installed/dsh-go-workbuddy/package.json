@@ -1,0 +1,115 @@
+{
+  "name": "dsh-go-workbuddy",
+  "version": "1.9.22",
+  "type": "module",
+  "main": "lib/index.js",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.4.0-0"
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "WorkBuddy",
+      "en": "WorkBuddy"
+    },
+    "icon": "coin",
+    "contributes": {
+      "composer.actions": [
+        {
+          "id": "login",
+          "label": {
+            "zh": "WB",
+            "en": "WB"
+          },
+          "icon": "account"
+        }
+      ],
+      "composer.strip": [
+        {
+          "id": "wb-state",
+          "icon": "coin",
+          "panel": "wb-main"
+        }
+      ],
+      "panels": [
+        {
+          "id": "wb-main",
+          "title": {
+            "zh": "WorkBuddy 积分",
+            "en": "WB credits"
+          },
+          "icon": "coin",
+          "placement": [
+            "session.tab",
+            "features"
+          ]
+        },
+        {
+          "id": "wb-accounts",
+          "title": {
+            "zh": "自动任务",
+            "en": "Automation"
+          },
+          "icon": "repeat",
+          "placement": [
+            "features"
+          ]
+        },
+        {
+          "id": "wb-models",
+          "title": {
+            "zh": "模型",
+            "en": "Models"
+          },
+          "icon": "model",
+          "placement": [
+            "features"
+          ]
+        }
+      ]
+    }
+  },
+  "description": "WorkBuddy 积分、每日签到与登录，连同完整 provider 打包在一个自包含插件里：dsh-go 原生胶囊与面板，加上网页版设置卡，不依赖任何上游包。",
+  "author": "aploses",
+  "license": "MIT",
+  "homepage": "https://github.com/aploses/dsh-go-workbuddy",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aploses/dsh-go-workbuddy.git"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "dsh-go",
+    "workbuddy",
+    "codebuddy",
+    "credits",
+    "checkin"
+  ],
+  "files": [
+    "lib",
+    "bridge",
+    "cordis.patch.yml",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE-UPSTREAM",
+    "THIRD_PARTY_NOTICES"
+  ],
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  }
+}
