@@ -13,7 +13,7 @@ importers:
         version: 0.2.0
       '@ebony-vinyl/dsh-our-free-model':
         specifier: 3.1.0
-        version: 3.1.0
+        version: 3.1.0(@deepseek-ai/schemastery@3.18.5)
       '@ninkch/dsh-infinite-canvas':
         specifier: 0.21.0
         version: 0.21.0
@@ -38,6 +38,9 @@ importers:
       dsh-go-workbuddy:
         specifier: 1.9.22
         version: 1.9.22
+      dsh-lessthinking-bundle:
+        specifier: link:C:/Users/Administrator/Documents/deepseek-harness/default-workspace/dsh-lessthinking-bundle
+        version: link:../../../Documents/deepseek-harness/default-workspace/dsh-lessthinking-bundle
       dsh-living-memory:
         specifier: 0.2.10
         version: 0.2.10
@@ -46,7 +49,7 @@ importers:
         version: link:../../plugins/dsh-media-gen
       dsh-mobile-plugin:
         specifier: 0.5.157
-        version: 0.5.157
+        version: 0.5.157(@deepseek-ai/schemastery@3.18.5)
       dsh-music-panel:
         specifier: ^0.6.2
         version: 0.6.2
@@ -928,7 +931,9 @@ snapshots:
   '@dsh-ops/bash-win32-x64@0.2.1':
     optional: true
 
-  '@ebony-vinyl/dsh-our-free-model@3.1.0': {}
+  '@ebony-vinyl/dsh-our-free-model@3.1.0(@deepseek-ai/schemastery@3.18.5)':
+    dependencies:
+      '@deepseek-ai/schemastery': 3.18.5
 
   '@jimp/core@1.6.1':
     dependencies:
@@ -1357,8 +1362,9 @@ snapshots:
     dependencies:
       '@node-rs/jieba': 2.0.2
 
-  dsh-mobile-plugin@0.5.157:
+  dsh-mobile-plugin@0.5.157(@deepseek-ai/schemastery@3.18.5):
     dependencies:
+      '@deepseek-ai/schemastery': 3.18.5
       bonjour-service: 1.4.4
       qrcode: 1.5.4
       ws: 8.23.0

@@ -1,0 +1,4 @@
+- insert:
+    - id: local-dsh-tool-limit
+      name: dsh-lessthinking-bundle
+      config: {}

@@ -12,6 +12,7 @@
     "dsh-bizyair": "0.12.2",
     "dsh-find-plugins": "0.3.1",
     "dsh-go-workbuddy": "1.9.22",
+    "dsh-lessthinking-bundle": "link:C:/Users/Administrator/Documents/deepseek-harness/default-workspace/dsh-lessthinking-bundle",
     "dsh-living-memory": "0.2.10",
     "dsh-media-gen": "link:C:/Users/Administrator/.dsh/plugins/dsh-media-gen",
     "dsh-mobile-plugin": "0.5.157",
@@ -47,7 +48,8 @@
         "dsh-unlag",
         "dsh-go-workbuddy",
         "dsh-aurabot-qq",
-        "@ebony-vinyl/dsh-our-free-model"
+        "@ebony-vinyl/dsh-our-free-model",
+        "dsh-lessthinking-bundle"
       ]
     },
     "desktopNextPlugins": 1,

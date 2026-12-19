@@ -1,0 +1,25 @@
+{
+  "name": "dsh-lessthinking-bundle",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DSH Less Thinking: limit repeated tool calls on simple troubleshooting questions while leaving research, coding and data tasks untouched.",
+  "type": "module",
+  "exports": {
+    ".": "./tool-limit.mjs",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "tool-limit.mjs",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

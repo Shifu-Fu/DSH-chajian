@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Less Thinking tool limit",
+    "description": "Caps tool calls for short Chinese troubleshooting and configuration questions: warns at 3, asks for a summary at 5 and refuses further calls from the 6th. Research, coding, data and multi-step tasks are exempt."
+  }
+}
