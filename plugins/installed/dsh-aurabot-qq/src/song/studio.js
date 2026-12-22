@@ -972,7 +972,8 @@ export function createSongStudio({ getConfig, log, sendVoiceFile, sendText, say,
     mkdirSync(p.separatorModels, { recursive: true })
     const model = cfg().separatorModel
     await ensureReadable((SEPARATOR_FILES[model] || [[model]]).map(([n]) => join(p.separatorModels, n)))
-    await run(p.separatorExe, [input, '--model_filename', model, '--model_file_dir', p.separatorModels, '--output_dir', dir, '--output_format', 'WAV'], { log, env: pyEnv(), timeoutMs: 20 * 60_000 })
+    // patched: sm_61 GPU -> use C:/feiyu demucs pipeline instead of audio-separator
+    await run('C:/feiyu/venv/Scripts/python.exe', ['C:/feiyu/sep.py', input, dir], { log, env: pyEnv(), timeoutMs: 20 * 60_000 })
     const files = readdirSync(dir)
     const vocals = files.find((f) => /\(vocals\)/i.test(f))
     const inst = files.find((f) => /\(instrumental\)/i.test(f) || /\(other\)/i.test(f))

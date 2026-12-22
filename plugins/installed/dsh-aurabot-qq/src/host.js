@@ -549,7 +549,20 @@ export function apply(ctx) {
       reply: (text, info) => mods.filter('reply', text, info),
       // 人格和规则的最终渲染值由 variable 在当前回合记录，发送时不重新生成。
       secrets: () => [],
-      deniedTools: () => bridge?.deniedTools() || [],
+      // 本机补丁：再屏蔽 dataDir('denied-tools.json') 里列出的全局工具（默认 dsh-media-gen 那 5 个）
+      deniedTools: () => {
+        const extra = (() => {
+          try {
+            const p = dataDir('denied-tools.json')
+            if (!existsSync(p)) return []
+            const list = JSON.parse(readFileSync(p, 'utf8'))
+            return Array.isArray(list) ? list.filter((x) => typeof x === 'string' && x) : []
+          } catch (error) {
+            return []
+          }
+        })()
+        return [...(bridge?.deniedTools() || []), ...extra]
+      },
       groupDecide: (decision, info) => mods.filter('group/decide', decision, info),
       prompt: (content, info) => mods.filter('prompt', content, info),
       items: (items, info) => mods.filter('reply/items', items, info),

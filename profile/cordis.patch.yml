@@ -26,7 +26,6 @@
   config:
     provider: ant-maas
     model: deepseek-v4.1-flash-1214
-    reasoningEffort: medium
 
 # === 从旧 DSH profile 迁移过来的条目（2026-12-12）===
 - id: ui-conversation
@@ -96,25 +95,11 @@
         showNewModelsInMainUi: false
         creditPosition: composer
         lastCatalog:
-          - creditMultiplier: 0.15
-            supportsImages: true
-            reasoning:
-              supportedEfforts:
-                - low
-                - medium
-                - high
-                - xhigh
-                - max
-              defaultEffort: medium
-              canDisableThinking: true
-            descriptionZh: 优先响应速度，适合简单任务与快速问答
-            descriptionEn: Prioritizes speed for simple tasks and quick answers
-            supportsToolCall: true
-            id: fast-model
+          - id: fast-model
             name: 快速
             contextWindow: 300000
             maxTokens: 48000
-          - creditMultiplier: 0.5
+            creditMultiplier: 0.15
             supportsImages: true
             reasoning:
               supportedEfforts:
@@ -125,14 +110,11 @@
                 - max
               defaultEffort: medium
               canDisableThinking: true
-            descriptionZh: 兼顾速度与质量，适合大多数日常工作
-            descriptionEn: Balances speed and quality for most everyday tasks
-            supportsToolCall: true
-            id: balanced-model
+          - id: balanced-model
             name: 均衡
             contextWindow: 300000
             maxTokens: 48000
-          - creditMultiplier: 1
+            creditMultiplier: 0.5
             supportsImages: true
             reasoning:
               supportedEfforts:
@@ -143,44 +125,51 @@
                 - max
               defaultEffort: medium
               canDisableThinking: true
-            descriptionZh: 优先深度与准确性，适合复杂分析和高要求任务
-            descriptionEn: Prioritizes depth and accuracy for complex analysis and
-              high-stakes tasks
-            supportsToolCall: true
-            id: deep-model
+          - id: deep-model
             name: 极致
             contextWindow: 300000
             maxTokens: 48000
-          - creditMultiplier: 0.29
+            creditMultiplier: 1
             supportsImages: true
             reasoning:
               supportedEfforts:
+                - low
+                - medium
                 - high
-              defaultEffort: high
-              canDisableThinking: false
-            descriptionZh: 最新旗舰模型，Agent与多模专长
-            descriptionEn: "Latest Flagship Model: Agentic and Multimodal Expertise"
-            supportsToolCall: true
-            id: hy4std
+                - xhigh
+                - max
+              defaultEffort: medium
+              canDisableThinking: true
+          - id: hy4std
             name: Hy4
             contextWindow: 960000
             maxTokens: 64000
-          - creditMultiplier: 0
+            creditMultiplier: 0.29
             supportsImages: true
             reasoning:
               supportedEfforts:
                 - high
               defaultEffort: high
               canDisableThinking: false
-            descriptionZh: 更轻量、更高效的日常主力模型。适合日常办公等高频、规模化场景
-            descriptionEn: A leaner, more efficient everyday workhorse, ideal for
-              high-volume, large-scale tasks such as daily office work.
-            supportsToolCall: true
+          - id: hy4flash-free
+            name: Hy4 flash
+            contextWindow: 960000
+            maxTokens: 64000
+            creditMultiplier: 0
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - high
+              defaultEffort: high
+              canDisableThinking: false
             promos:
               - id: hy4-flash-free-trial-202611
                 source: promotion
                 modelIds:
                   - hy4flash-free
+                  - hy4flashctrl
+                  - hy4flashdev-exp1
+                  - hy4flashdev-exp2
                 badge:
                   label: 限时免费
                   color: "#009273"
@@ -199,6 +188,9 @@
                 source: promotion
                 modelIds:
                   - hy4flash-free
+                  - hy4flashctrl
+                  - hy4flashdev-exp1
+                  - hy4flashdev-exp2
                 badge:
                   label: 限时免费
                   color: "#FF0000"
@@ -213,45 +205,22 @@
                   multiplier: 0
                   displayMode: replace
                 priority: 200
-            id: hy4flash-free
+          - id: hy4flash
             name: Hy4 flash
             contextWindow: 960000
             maxTokens: 64000
-          - creditMultiplier: 0.03
+            creditMultiplier: 0.03
             supportsImages: true
             reasoning:
               supportedEfforts:
                 - high
               defaultEffort: high
               canDisableThinking: false
-            descriptionZh: 更轻量、更高效的日常主力模型。适合日常办公等高频、规模化场景
-            descriptionEn: A leaner, more efficient everyday workhorse, ideal for
-              high-volume, large-scale tasks such as daily office work.
-            supportsToolCall: true
-            id: hy4flash
-            name: Hy4 flash
-            contextWindow: 960000
-            maxTokens: 64000
-          - creditMultiplier: 0.35
-            supportsImages: true
-            reasoning:
-              supportedEfforts:
-                - low
-                - medium
-                - high
-                - xhigh
-                - max
-              defaultEffort: high
-              canDisableThinking: false
-            descriptionZh: MiniMax 全新旗舰模型，办公场景王者，支持长程编码，Coding to Everything
-            descriptionEn: MiniMax's new flagship model, built for office tasks and
-              long-horizon coding. From Coding to Everything.
-            supportsToolCall: true
-            id: minimax-m4
-            name: MiniMax-M4
+          - id: deepseek-v4.1-flash
+            name: DeepSeek V4.1-Flash
             contextWindow: 1000000
             maxTokens: 128000
-          - creditMultiplier: 0.11
+            creditMultiplier: 0.11
             supportsImages: true
             reasoning:
               supportedEfforts:
@@ -260,10 +229,6 @@
                 - max
               defaultEffort: high
               canDisableThinking: true
-            descriptionZh: 已更新至 V4.1-Flash-1017最新版，支持1M上下文窗口，原生多模态
-            descriptionEn: DeepSeek flagship model, supporting 1M context window, native
-              multimodal model
-            supportsToolCall: true
             promos:
               - id: ds-discount-daytime-badge-202608
                 source: promotion
@@ -284,11 +249,59 @@
                     - start: 0:00
                       end: 23:59
                 priority: 50
-            id: deepseek-v4.1-flash
-            name: DeepSeek-V4.1-Flash
+          - id: minimax-m4
+            name: MiniMax-M4
             contextWindow: 1000000
             maxTokens: 128000
-          - creditMultiplier: 0.69
+            creditMultiplier: 0.35
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - medium
+                - high
+                - xhigh
+                - max
+              defaultEffort: high
+              canDisableThinking: false
+          - id: qwen4-max
+            name: Qwen4-Max
+            contextWindow: 1000000
+            maxTokens: 128000
+            creditMultiplier: 0.53
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - high
+                - xhigh
+              defaultEffort: high
+              canDisableThinking: false
+            descriptionZh: 阿里巴巴Qwen4系列2.4T旗舰大模型，原生视觉能力，支持百万上下文窗口。
+            descriptionEn: "Alibaba's Qwen4-series flagship model: 2.4T sparse MoE
+              architecture, natively multimodal, with a 1M-token context
+              window."
+            supportsToolCall: true
+          - id: minimax-m4-highspeed
+            name: MiniMax-M4-Highspeed
+            contextWindow: 1000000
+            maxTokens: 128000
+            creditMultiplier: 0.7
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - medium
+                - high
+                - xhigh
+                - max
+              defaultEffort: high
+              canDisableThinking: false
+          - id: glm-5.4
+            name: GLM-5.4
+            contextWindow: 1000000
+            maxTokens: 32768
+            creditMultiplier: 0.69
             supportsImages: true
             reasoning:
               supportedEfforts:
@@ -297,10 +310,6 @@
                 - max
               defaultEffort: high
               canDisableThinking: true
-            descriptionZh: 原生多模态模型，擅长视觉理解与专业任务
-            descriptionEn: Native multimodal model, excelling at visual understanding and
-              professional tasks.
-            supportsToolCall: true
             promos:
               - id: tier-standard-2026q3
                 source: tier
@@ -316,43 +325,11 @@
                   textZh: 资源紧张，订阅会员享受优先调度。
                   textEn: Resources are constrained, subscribers receive priority scheduling.
                 priority: 20
-            id: glm-5.4
-            name: GLM-5.4
-            contextWindow: 1000000
-            maxTokens: 32768
-          - creditMultiplier: 0.69
-            supportsImages: true
-            reasoning:
-              supportedEfforts:
-                - low
-                - high
-                - max
-              defaultEffort: high
-              canDisableThinking: false
-            descriptionZh: 旗舰模型，擅长复杂软件工程与长程 Agent 任务
-            descriptionEn: Flagship model, excelling at complex software engineering and
-              long-horizon agent tasks
-            supportsToolCall: true
-            promos:
-              - id: tier-standard-2026q3
-                source: tier
-                modelIds:
-                  - glm-5.4
-                  - glm-5.3
-                  - glm-5.3-flash
-                  - kimi-k2.8-preview
-                  - kimi-k3.1-pro
-                badge:
-                  label: 订阅优先
-                hover:
-                  textZh: 资源紧张，订阅会员享受优先调度。
-                  textEn: Resources are constrained, subscribers receive priority scheduling.
-                priority: 20
-            id: glm-5.3
+          - id: glm-5.3
             name: GLM-5.3
             contextWindow: 1000000
             maxTokens: 64000
-          - creditMultiplier: 0.08
+            creditMultiplier: 0.69
             supportsImages: true
             reasoning:
               supportedEfforts:
@@ -361,10 +338,6 @@
                 - max
               defaultEffort: high
               canDisableThinking: false
-            descriptionZh: 原生多模态模型，擅长视觉理解与专业任务
-            descriptionEn: Native multimodal model, excelling at visual understanding and
-              professional tasks
-            supportsToolCall: true
             promos:
               - id: tier-standard-2026q3
                 source: tier
@@ -380,11 +353,39 @@
                   textZh: 资源紧张，订阅会员享受优先调度。
                   textEn: Resources are constrained, subscribers receive priority scheduling.
                 priority: 20
-            id: glm-5.3-flash
+          - id: glm-5.3-flash
             name: GLM-5.3-Flash
             contextWindow: 1000000
             maxTokens: 131072
-          - creditMultiplier: 0.79
+            creditMultiplier: 0.08
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - high
+                - max
+              defaultEffort: high
+              canDisableThinking: false
+            promos:
+              - id: tier-standard-2026q3
+                source: tier
+                modelIds:
+                  - glm-5.4
+                  - glm-5.3
+                  - glm-5.3-flash
+                  - kimi-k2.8-preview
+                  - kimi-k3.1-pro
+                badge:
+                  label: 订阅优先
+                hover:
+                  textZh: 资源紧张，订阅会员享受优先调度。
+                  textEn: Resources are constrained, subscribers receive priority scheduling.
+                priority: 20
+          - id: glm-5.2
+            name: GLM-5.2
+            contextWindow: 1000000
+            maxTokens: 64000
+            creditMultiplier: 0.79
             supportsImages: true
             reasoning:
               supportedEfforts:
@@ -392,9 +393,6 @@
                 - xhigh
               defaultEffort: high
               canDisableThinking: true
-            descriptionZh: 1M 上下文，擅长长程任务
-            descriptionEn: 1M context, built for long-horizon tasks.
-            supportsToolCall: true
             promos:
               - id: glm-52-night-discount-202607
                 source: promotion
@@ -429,11 +427,11 @@
                     - start: 7:50
                       end: 23:00
                 priority: 50
-            id: glm-5.2
-            name: GLM-5.2
+          - id: space-bunny
+            name: Space-Bunny
             contextWindow: 1000000
-            maxTokens: 64000
-          - creditMultiplier: 0.08
+            maxTokens: 128000
+            creditMultiplier: 0.08
             supportsImages: true
             reasoning:
               supportedEfforts:
@@ -444,10 +442,6 @@
                 - max
               defaultEffort: max
               canDisableThinking: false
-            descriptionZh: 推理速度极快，编码能力强劲，并支持原生多模态输入的匿名大模型
-            descriptionEn: Blazing-fast, anonymous model with strong coding skills and
-              native multimodal input.
-            supportsToolCall: true
             promos:
               - id: space-bunny-discount-202610
                 source: promotion
@@ -464,11 +458,11 @@
                   validFrom: 1790870400000
                   validUntil: 1791388800000
                 priority: 100
-            id: space-bunny
-            name: Space-Bunny
+          - id: minimax-m3.1-flash
+            name: MiniMax-M3.1-Flash
             contextWindow: 1000000
             maxTokens: 128000
-          - creditMultiplier: 0.08
+            creditMultiplier: 0.08
             supportsImages: true
             reasoning:
               supportedEfforts:
@@ -479,15 +473,11 @@
                 - max
               defaultEffort: max
               canDisableThinking: false
-            descriptionZh: 原生多模态，擅长office、agentic、编程任务，推理速度优异
-            descriptionEn: Natively multimodal, strong at Office, agentic, and coding tasks,
-              with excellent inference speed.
-            supportsToolCall: true
-            id: minimax-m3.1-flash
-            name: MiniMax-M3.1-Flash
+          - id: kimi-k3.1-pro
+            name: Kimi-K3.1-Pro
             contextWindow: 1000000
-            maxTokens: 128000
-          - creditMultiplier: 0.97
+            maxTokens: 32000
+            creditMultiplier: 0.97
             supportsImages: true
             reasoning:
               supportedEfforts:
@@ -496,10 +486,6 @@
                 - max
               defaultEffort: high
               canDisableThinking: false
-            descriptionZh: Kimi 全新旗舰模型，3万亿级参数。办公、代码、3D 创作与长程 Agent 能力全面升级。
-            descriptionEn: Kimi's new flagship model. Office work, coding, 3D creation, and
-              long-horizon agent capabilities, all fully upgraded.
-            supportsToolCall: true
             promos:
               - id: tier-standard-2026q3
                 source: tier
@@ -515,29 +501,11 @@
                   textZh: 资源紧张，订阅会员享受优先调度。
                   textEn: Resources are constrained, subscribers receive priority scheduling.
                 priority: 20
-            id: kimi-k3.1-pro
-            name: Kimi-K3.1-Pro
-            contextWindow: 1000000
-            maxTokens: 32000
-          - creditMultiplier: 1.62
-            supportsImages: true
-            reasoning:
-              supportedEfforts:
-                - low
-                - high
-                - max
-              defaultEffort: high
-              canDisableThinking: true
-            descriptionZh: 擅长处理复杂的长程自主任务，前端开发能力突出，同时在知识工作与科研推理上表现出色。
-            descriptionEn: Excels at complex, long-horizon autonomous tasks, with standout
-              front-end skills and strong knowledge work and scientific
-              reasoning
-            supportsToolCall: true
-            id: kimi-k3-1
+          - id: kimi-k3-1
             name: Kimi-K3
             contextWindow: 1000000
             maxTokens: 32000
-          - creditMultiplier: 0.77
+            creditMultiplier: 1.62
             supportsImages: true
             reasoning:
               supportedEfforts:
@@ -546,11 +514,19 @@
                 - max
               defaultEffort: high
               canDisableThinking: true
-            descriptionZh: 擅长处理复杂的长程自主任务，前端开发能力突出，同时在知识工作与科研推理上表现出色。
-            descriptionEn: Excels at complex, long-horizon autonomous tasks, with standout
-              front-end skills and strong knowledge work and scientific
-              reasoning
-            supportsToolCall: true
+          - id: kimi-k2.8-preview
+            name: Kimi-K2.8-Preview
+            contextWindow: 1000000
+            maxTokens: 64000
+            creditMultiplier: 0.77
+            supportsImages: true
+            reasoning:
+              supportedEfforts:
+                - low
+                - high
+                - max
+              defaultEffort: high
+              canDisableThinking: true
             promos:
               - id: tier-standard-2026q3
                 source: tier
@@ -566,11 +542,11 @@
                   textZh: 资源紧张，订阅会员享受优先调度。
                   textEn: Resources are constrained, subscribers receive priority scheduling.
                 priority: 20
-            id: kimi-k2.8-preview
-            name: Kimi-K2.8-Preview
+          - id: deepseek-v4-pro
+            name: DeepSeek V4-Pro
             contextWindow: 1000000
-            maxTokens: 64000
-          - creditMultiplier: 0.51
+            maxTokens: 128000
+            creditMultiplier: 0.51
             supportsImages: true
             reasoning:
               supportedEfforts:
@@ -578,9 +554,6 @@
                 - xhigh
               defaultEffort: high
               canDisableThinking: true
-            descriptionZh: DeepSeek 旗舰模型，支持 1M 上下文窗口
-            descriptionEn: DeepSeek flagship model, supporting 1M context window
-            supportsToolCall: true
             promos:
               - id: ds-discount-daytime-badge-202608
                 source: promotion
@@ -601,11 +574,11 @@
                     - start: 0:00
                       end: 23:59
                 priority: 50
-            id: deepseek-v4-pro
-            name: DeepSeek-V4-Pro
+          - id: step-5
+            name: Step-5
             contextWindow: 1000000
-            maxTokens: 128000
-          - creditMultiplier: 0.33
+            maxTokens: 64000
+            creditMultiplier: 0.33
             supportsImages: true
             reasoning:
               supportedEfforts:
@@ -616,16 +589,11 @@
                 - max
               defaultEffort: high
               canDisableThinking: false
-            descriptionZh: 阶跃星辰新一代旗舰模型，高效完成复杂任务，擅长软件工程、专业办公与创意设计。
-            descriptionEn: StepFun’s next-generation flagship model handles complex tasks
-              efficiently and excels in software engineering, office workflows,
-              and creative design.
-            supportsToolCall: true
-            id: step-5
-            name: Step-5
+          - id: mimo-v2.6-pro
+            name: Xiaomi MiMo-V2.6-Pro
             contextWindow: 1000000
-            maxTokens: 64000
-          - creditMultiplier: 0.13
+            maxTokens: 128000
+            creditMultiplier: 0.13
             supportsImages: true
             reasoning:
               supportedEfforts:
@@ -636,38 +604,39 @@
                 - max
               defaultEffort: high
               canDisableThinking: true
-            descriptionZh: 旗舰推理模型，面向专业、长程、复杂工作流，并兼顾科学研究、网络安全等高阶能力
-            descriptionEn: Flagship reasoning model for professional, long-horizon, and
-              complex workflows, with advanced research and cybersecurity
-              capabilities.
-            supportsToolCall: true
-            id: mimo-v2.6-pro
-            name: Xiaomi MiMo-V2.6-Pro
-            contextWindow: 1000000
-            maxTokens: 128000
-        enabledModelIds: []
-        imageModelIds: []
+        enabledModelIds:
+          - deepseek-v4.1-flash
+          - hy4flash-free
+        imageModelIds:
+          - hy4std
+          - deepseek-v4.1-flash
+          - glm-5.3-flash
+          - space-bunny
+          - minimax-m3.1-flash
+          - kimi-k3-1
+          - hy4flash-free
         preferredImageModel: ""
         cnBase: ""
         imageToolEnabled: false
         videoToolEnabled: false
         preferredVideoModels: {}
         offModelIds: []
-        imageSelectionExplicit: false
+        imageSelectionExplicit: true
         contextBudgets: {}
         defaultThinkingEfforts: {}
         pool:
           enabled: true
           targetModelId: hy4flash-free
+          probeInputTokens: 0
           memberAccountIds:
             - ***REDACTED***
             - ***REDACTED***
             - ***REDACTED***
-          orderAccountIds: []
-          probeInputTokens: 0
           autoCheckin: true
           growthRedeem: true
           growthActivity: true
+          orderAccountIds: []
+  disabled: false
 - id: permission
   name: "@deepseek-ai/dsh-permission-presets"
   config:
@@ -689,7 +658,7 @@
   config:
     providers:
       ant-maas:
-        displayName: "蚂蚁 MaaS（支付宝）"
+        displayName: 蚂蚁 MaaS（支付宝）
         apiKeyEnv: ANT_MAAS_API_KEY
         api: openai-completions
         baseURL: https://maas-api.antdigital.com/v1
@@ -706,359 +675,140 @@
         defaultInput:
           - text
         models:
-          - id: "deepseek-v4.1-flash-1214"
-            name: "DeepSeek-V4.1-Flash-1214"
+          - id: deepseek-v4.1-flash-1214
+            name: DeepSeek-V4.1-Flash-1214
             contextWindow: 1000000
             maxTokens: 384000
             reasoningEfforts:
               low: low
               medium: medium
               high: high
-          - id: "deepseek-v4.1-flash-1017"
-            name: "DeepSeek-V4.1-Flash-1017"
-            contextWindow: 1000000
-            maxTokens: 384000
-            reasoningEfforts:
-              low: low
-              medium: medium
-              high: high
-          - id: "deepseek-flash"
-            name: "DeepSeek-V4.1-Flash"
-            contextWindow: 1000000
-            maxTokens: 384000
-            reasoningEfforts:
-              low: low
-              medium: medium
-              high: high
-          - id: "deepseek-v4-pro-0813"
-            name: "DeepSeek-V4-Pro-0813"
-            contextWindow: 1000000
-            maxTokens: 384000
-            reasoningEfforts:
-              low: low
-              medium: medium
-              high: high
-          - id: "deepseek-v4-pro"
-            name: "DeepSeek-V4-Pro"
-            contextWindow: 1000000
-            maxTokens: 384000
-            reasoningEfforts:
-              low: low
-              medium: medium
-              high: high
-          - id: "deepseek-v4-flash-0731"
-            name: "DeepSeek-V4-Flash-0731"
-            contextWindow: 1000000
-            maxTokens: 384000
-            reasoningEfforts:
-              low: low
-              medium: medium
-              high: high
-          - id: "deepseek-v3.2"
-            name: "DeepSeek-V3.2"
-            contextWindow: 128000
-            maxTokens: 8000
-            reasoningEfforts:
-              low: low
-              medium: medium
-              high: high
-          - id: "minimax-m4"
-            name: "MiniMax-M4"
-            contextWindow: 1000000
-            maxTokens: 512000
-            reasoningEfforts:
-              low: low
-              medium: medium
-              high: high
-          - id: "minimax-m3.1-flash"
-            name: "MiniMax M3.1 Flash"
-            contextWindow: 1000000
-            maxTokens: 528000
-            reasoningEfforts:
-              low: low
-              medium: medium
-              high: high
-          - id: "minimax-m3"
-            name: "MiniMax M3"
-            contextWindow: 512000
-            maxTokens: 512000
-            reasoningEfforts:
-              low: low
-              medium: medium
-              high: high
-          - id: "minimax-m2.7"
-            name: "MiniMax M2.7"
-            contextWindow: 200000
-            maxTokens: 131100
-            reasoningEfforts:
-              low: low
-              medium: medium
-              high: high
-          - id: "MiniMax-M2.5"
-            name: "MiniMax-M2.5"
-            contextWindow: 200000
-            maxTokens: 131000
-            reasoningEfforts:
-              low: low
-              medium: medium
-              high: high
-          - id: "glm-5.4"
-            name: "GLM 5.4"
+          - id: glm-5.4
+            name: GLM 5.4
             contextWindow: 1000000
             maxTokens: 128000
             reasoningEfforts:
               low: low
               medium: medium
               high: high
-          - id: "glm-5.3"
-            name: "GLM-5.3"
-            contextWindow: 1000000
-            maxTokens: 128000
-            reasoningEfforts:
-              low: low
-              high: high
-              max: max
-          - id: "glm-5.3-flash"
-            name: "GLM-5.3-Flash"
-            contextWindow: 1000000
-            reasoningEfforts:
-              low: low
-              high: high
-              max: max
-          - id: "glm-5.2"
-            name: "GLM 5.2"
+          - id: qwen4-max
+            name: Qwen4-Max
             contextWindow: 1000000
             maxTokens: 128000
             reasoningEfforts:
               low: low
               medium: medium
               high: high
-          - id: "glm-5.1"
-            name: "GLM 5.1"
-            contextWindow: 128000
-            maxTokens: 200000
-            reasoningEfforts:
-              low: low
-              medium: medium
-              high: high
-          - id: "qwen4-max"
-            name: "Qwen4-Max"
-            contextWindow: 1000000
-            maxTokens: 128000
-            reasoningEfforts:
-              low: low
-              medium: medium
-              high: high
-          - id: "qwen3.8-max"
-            name: "Qwen3.8-Max"
-            contextWindow: 1000000
-            maxTokens: 128000
-            reasoningEfforts:
-              low: low
-              medium: medium
-              high: high
-          - id: "qwen3.8-flash"
-            name: "Qwen3.8-Flash"
-            contextWindow: 1000000
-            maxTokens: 128000
-            reasoningEfforts:
-              low: low
-              medium: medium
-              high: high
-          - id: "qwen3.7-max"
-            name: "Qwen3.7-Max"
-            contextWindow: 1000000
-            maxTokens: 64000
-            reasoningEfforts:
-              low: low
-              medium: medium
-              high: high
-          - id: "qwen3.7-plus"
-            name: "Qwen3.7-Plus"
-            contextWindow: 1000000
-            maxTokens: 64000
-            reasoningEfforts:
-              low: low
-              medium: medium
-              high: high
-          - id: "qwen3.7-flash"
-            name: "Qwen3.7-Flash"
-            contextWindow: 1000000
-            maxTokens: 128000
-            reasoningEfforts:
-              low: low
-              medium: medium
-              high: high
-          - id: "qwen3.6-plus"
-            name: "Qwen3.6-Plus"
-            contextWindow: 1000000
-            maxTokens: 64000
-            reasoningEfforts:
-              low: low
-              medium: medium
-              high: high
-          - id: "qwen3.6-flash"
-            name: "qwen3.6-flash"
-            contextWindow: 1000000
-            maxTokens: 65500
-            reasoningEfforts:
-              low: low
-              medium: medium
-              high: high
-          - id: "qwen3.5-plus"
-            name: "Qwen3.5-Plus"
-            contextWindow: 1000000
-            maxTokens: 64000
-            reasoningEfforts:
-              low: low
-              medium: medium
-              high: high
-          - id: "qwen3.5-27b"
-            name: "qwen3.5-27b"
-            contextWindow: 256000
-            maxTokens: 64000
-            reasoningEfforts:
-              low: low
-              medium: medium
-              high: high
-          - id: "qwen3-coder-flash"
-            name: "Qwen3-Coder-Flash"
-            contextWindow: 1000000
-            reasoningEfforts:
-              low: low
-              medium: medium
-              high: high
-          - id: "qwen-coder-turbo"
-            name: "Qwen-Coder-Turbo"
-            contextWindow: 128000
-            maxTokens: 8000
-            reasoningEfforts:
-              low: low
-              medium: medium
-              high: high
-          - id: "qwen3-vl-plus"
-            name: "Qwen3-VL-Plus"
-            contextWindow: 128000
-            maxTokens: 32000
-            input:
-              - text
-              - image
-            reasoningEfforts:
-              low: low
-              medium: medium
-              high: high
-          - id: "kimi-k3.1-pro"
-            name: "Kimi K3.1 Pro"
+          - id: kimi-k3.1-pro
+            name: Kimi K3.1 Pro
             contextWindow: 1000000
             maxTokens: 1000000
             reasoningEfforts:
               low: low
               medium: medium
               high: high
-          - id: "kimi-k3"
-            name: "Kimi K3"
-            contextWindow: 1000000
-            maxTokens: 1000000
-            reasoningEfforts:
-              low: low
-              medium: medium
-              high: high
-          - id: "kimi-k2.7-code"
-            name: "Kimi K2.7 Code"
-            contextWindow: 256000
-            maxTokens: 16000
-            reasoningEfforts:
-              low: low
-              medium: medium
-              high: high
-          - id: "kimi-k2.6"
-            name: "Kimi K2.6"
-            contextWindow: 262000
-            maxTokens: 262000
-            reasoningEfforts:
-              low: low
-              medium: medium
-              high: high
-          - id: "ling-3.2-air"
-            name: "Ling-3.2-air"
-            contextWindow: 1024000
-            maxTokens: 256000
-            reasoningEfforts:
-              low: low
-              medium: medium
-              high: high
-          - id: "ling-3.2-flash"
-            name: "Ling-3.2-flash"
-            contextWindow: 1000000
-            maxTokens: 256000
-            reasoningEfforts:
-              low: low
-              medium: medium
-              high: high
-          - id: "ling-3.1-flash"
-            name: "Ling-3.1-Flash"
-            contextWindow: 1000000
-            maxTokens: 256000
-            reasoningEfforts:
-              low: low
-              medium: medium
-              high: high
-          - id: "ling-3.0-flash-vl"
-            name: "Ling-3.0-flash-VL"
-            contextWindow: 1000000
-            input:
-              - text
-              - image
-            reasoningEfforts:
-              low: low
-              medium: medium
-              high: high
-          - id: "lingsante-3.1-air-vl"
-            name: "LingSante-3.1-air-VL"
-            contextWindow: 256000
-            maxTokens: 32000
-            input:
-              - text
-              - image
-            reasoningEfforts:
-              low: low
-              medium: medium
-              high: high
-          - id: "lingsante-3.1-flash"
-            name: "LingSante-3.1-flash"
-            contextWindow: 1024000
-            reasoningEfforts:
-              low: low
-              medium: medium
-              high: high
-          - id: "ling-3.0-flash-sante"
-            name: "Ling-3.0-flash-Sante"
-            contextWindow: 262000
-            reasoningEfforts:
-              low: low
-              medium: medium
-              high: high
-          - id: "ling-3.0-flash-fin"
-            name: "Ling-3.0-flash-Fin"
-            contextWindow: 256000
-            maxTokens: 256000
-            reasoningEfforts:
-              low: low
-              medium: medium
-              high: high
-          - id: "lingdt-3.0-flash"
-            name: "LingDT-3.0-flash"
-            contextWindow: 256000
+      qiniu:
+        displayName: 七牛云 AI
+        apiKeyEnv: QINIU_API_KEY
+        api: openai-completions
+        baseURL: https://api.qnaigc.com/v1
+        compat:
+          supportsStore: false
+          supportsDeveloperRole: false
+          supportsReasoningEffort: true
+          supportsUsageInStreaming: true
+          maxTokensField: max_completion_tokens
+          thinkingFormat: openai
+        defaultContextWindow: 200000
+        defaultMaxTokens: 32000
+        defaultInput:
+          - text
+        models:
+          - id: qiniu/conatus-free
+            name: Qiniu Conatus Free
+            contextWindow: 200000
             maxTokens: 32000
             reasoningEfforts:
               low: low
               medium: medium
               high: high
-          - id: "step-3.7-flash"
-            name: "Step 3.7 Flash"
-            contextWindow: 256000
-            maxTokens: 256000
+          - id: deepseek/deepseek-v4.1-flash-1214
+            name: DeepSeek-V4.1-Flash-1214 (七牛)
+            contextWindow: 1000000
+            maxTokens: 384000
             reasoningEfforts:
               low: low
               medium: medium
               high: high
+      # 超算互联网 SCNet（2026-12-21 接入；key 在凭据库 SCNET_MONTHLY_DEEPSEEK_KEY / SCNET_DAILY_DEEPSEEK_KEY）
+      # 月卡 key 只放行 DeepSeek-V4.1-Flash-1214-Event；每日签到 key 只放行 SCNet-Max
+      scnet:
+        displayName: 超算互联网（包月 DeepSeek）
+        apiKeyEnv: SCNET_MONTHLY_DEEPSEEK_KEY
+        api: openai-completions
+        baseURL: https://api.scnet.cn/api/llm/v1
+        compat:
+          supportsStore: false
+          supportsDeveloperRole: false
+          supportsReasoningEffort: true
+          supportsUsageInStreaming: true
+          maxTokensField: max_completion_tokens
+          thinkingFormat: openai
+        defaultContextWindow: 1000000
+        defaultMaxTokens: 128000
+        defaultInput:
+          - text
+        models:
+          - id: DeepSeek-V4.1-Flash-1214-Event
+            name: DeepSeek V4.1 Flash 1214（超算互联网 包月）
+            contextWindow: 1000000
+            maxTokens: 384000
+            reasoningEfforts:
+              low: low
+              medium: medium
+              high: high
+      scnet-daily:
+        displayName: 超算互联网（每日签到 SCNet-Max）
+        apiKeyEnv: SCNET_DAILY_DEEPSEEK_KEY
+        api: openai-completions
+        baseURL: https://api.scnet.cn/api/llm/v1
+        compat:
+          supportsStore: false
+          supportsDeveloperRole: false
+          supportsReasoningEffort: true
+          supportsUsageInStreaming: true
+          maxTokensField: max_completion_tokens
+          thinkingFormat: openai
+        defaultContextWindow: 400000
+        defaultMaxTokens: 128000
+        defaultInput:
+          - text
+        models:
+          - id: SCNet-Max
+            name: SCNet-Max（超算互联网 每日签到）
+            contextWindow: 400000
+            maxTokens: 128000
+            reasoningEfforts:
+              low: low
+              medium: medium
+              high: high
+- id: llm-deepseek
+  name: "@deepseek-ai/dsh-llm-deepseek-api-key"
+  config:
+    retryPolicy:
+      mode: normal
+      retryableCodes:
+        - EMPTY_RESPONSE
+        - RATE_LIMIT
+        - SERVER
+        - TIMEOUT
+        - TRANSPORT
+        - MALFORMED_RESPONSE
+    models: []
+
+# 2026-12-21 13:13 触发 aurabot 插件重载：让磁盘上 config.json 的改动（私聊画图概率 drawChance→0.2）生效
+- id: aurabot
+  name: dsh-aurabot-qq
+  config:
+    reloadedAt: "2026-12-21T13:13:00+08:00"
+  disabled: false

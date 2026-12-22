@@ -1,17 +1,18 @@
 ﻿{
-    "generatedAt":  "2026-12-20T04:30:39.1527421+08:00",
+    "generatedAt":  "2026-12-23T04:30:52.2388991+08:00",
     "repo":  "Shifu-Fu/DSH-chajian",
     "profileDir":  "C:\\Users\\Administrator\\.dsh\\profiles\\desktop",
     "profile":  {
                     "dependencies":  {
                                          "@anysearch/anysearch-dsh":  "0.2.0",
-                                         "@ebony-vinyl/dsh-our-free-model":  "3.1.0",
+                                         "@ebony-vinyl/dsh-our-free-model":  "3.1.5",
                                          "@ninkch/dsh-infinite-canvas":  "0.21.0",
                                          "@openviking/dsh-memory-plugin":  "1.0.5",
                                          "billion-context":  "0.1.219",
                                          "dsh-aurabot-qq":  "git+https://github.com/accomplish07zrh-eng/dsh-aurabot-qq.git",
                                          "dsh-auto-resume":  "link:C:/Users/Administrator/Documents/deepseek-harness/default-workspace/dsh-auto-resume",
                                          "dsh-bizyair":  "0.12.2",
+                                         "dsh-context":  "^0.97.0",
                                          "dsh-find-plugins":  "0.3.1",
                                          "dsh-go-workbuddy":  "1.9.22",
                                          "dsh-lessthinking-bundle":  "link:C:/Users/Administrator/Documents/deepseek-harness/default-workspace/dsh-lessthinking-bundle",
@@ -32,7 +33,6 @@
                     "bundles":  [
                                     "@deepseek-ai/dsh-base",
                                     "@deepseek-ai/dsh-web-app",
-                                    "dshmarket",
                                     "@agents-anywhere/dsh-bridge-next",
                                     "@agents-anywhere/dsh-agent-bridge",
                                     "@anysearch/anysearch-dsh",
@@ -49,7 +49,9 @@
                                     "dsh-go-workbuddy",
                                     "dsh-aurabot-qq",
                                     "@ebony-vinyl/dsh-our-free-model",
-                                    "dsh-lessthinking-bundle"
+                                    "dsh-lessthinking-bundle",
+                                    "dsh-context",
+                                    "dshmarket"
                                 ]
                 },
     "selfPlugins":  [
@@ -92,8 +94,8 @@
                              },
                              {
                                  "name":  "@ebony-vinyl/dsh-our-free-model",
-                                 "spec":  "3.1.0",
-                                 "version":  "3.1.0"
+                                 "spec":  "3.1.5",
+                                 "version":  "3.1.5"
                              },
                              {
                                  "name":  "@ninkch/dsh-infinite-canvas",
@@ -119,6 +121,11 @@
                                  "name":  "dsh-bizyair",
                                  "spec":  "0.12.2",
                                  "version":  "0.12.2"
+                             },
+                             {
+                                 "name":  "dsh-context",
+                                 "spec":  "^0.97.0",
+                                 "version":  "0.97.0"
                              },
                              {
                                  "name":  "dsh-find-plugins",

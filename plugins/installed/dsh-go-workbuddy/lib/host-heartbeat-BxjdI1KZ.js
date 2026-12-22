@@ -9215,7 +9215,9 @@ function defaultDesktopAuthDirs(platform = process.platform, home = homedir(), e
 	if (platform === "win32") {
 		const local = nonEmptyEnv(env["LOCALAPPDATA"]) ?? join(home, "AppData", "Local");
 		const roaming = nonEmptyEnv(env["APPDATA"]) ?? join(home, "AppData", "Roaming");
-		return [join(local, "CodeBuddyExtension", "Data", "Public", "auth"), join(roaming, "CodeBuddyExtension", "Data", "Public", "auth")];
+		// WorkBuddy 5.13.2+ moved its live auth file to <home>/.workbuddy/auth (observed 2026-12-21:
+		// legacy AppData file went stale while this one kept refreshing); keep it as a candidate.
+		return [join(local, "CodeBuddyExtension", "Data", "Public", "auth"), join(roaming, "CodeBuddyExtension", "Data", "Public", "auth"), join(home, ".workbuddy", "auth")];
 	}
 	/**
 	* 鸿蒙（issue #190）。
